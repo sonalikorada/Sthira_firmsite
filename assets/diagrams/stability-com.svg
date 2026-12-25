@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" fill="none" role="img" aria-label="Center of mass and tip-over stability geometry diagram">
+  <rect width="720" height="380" fill="#0E1115"/>
+  <g stroke="rgba(229,231,235,0.05)" stroke-width="1">
+    <path d="M0 76H720M0 152H720M0 228H720M0 304H720"/>
+    <path d="M120 0V380M240 0V380M360 0V380M480 0V380M600 0V380"/>
+  </g>
+  <text x="24" y="28" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2">STABILITY ENVELOPE — CONCEPTUAL TIP-OVER GEOMETRY</text>
+
+  <!-- Sloped Lunar Surface -->
+  <line x1="80" y1="330" x2="640" y2="270" stroke="#E5E7EB" stroke-width="1.2" stroke-opacity="0.5"/>
+  <text x="530" y="302" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="10">Slope angle θ</text>
+
+  <!-- Reference horizontal -->
+  <line x1="80" y1="330" x2="290" y2="330" stroke="rgba(229,231,235,0.3)" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M165 330 A85 85 0 0 0 163 321" stroke="#D4A45C" stroke-width="1.2" fill="none"/>
+  <text x="175" y="325" fill="#D4A45C" font-family="IBM Plex Mono, monospace" font-size="10">θ</text>
+
+  <!-- Tilted Lander Schematic -->
+  <g transform="translate(360,295) rotate(-6.1)">
+    <!-- Footprint polygon base -->
+    <line x1="-115" y1="0" x2="115" y2="0" stroke="#D4A45C" stroke-width="2" stroke-dasharray="5 3"/>
+    <!-- Legs -->
+    <line x1="-58" y1="-118" x2="-115" y2="0" stroke="#E5E7EB" stroke-width="2"/>
+    <line x1="58" y1="-118" x2="115" y2="0" stroke="#E5E7EB" stroke-width="2"/>
+    <!-- Bus -->
+    <rect x="-62" y="-180" width="124" height="66" stroke="#E5E7EB" stroke-width="1.5" fill="#191D23"/>
+    <!-- Center of Mass -->
+    <circle cx="0" cy="-145" r="9" stroke="#D4A45C" stroke-width="1.5" fill="#0E1115"/>
+    <path d="M0 -154 L9 -145 L0 -136 L-9 -145 Z" fill="#D4A45C"/>
+    <text x="16" y="-142" fill="#D4A45C" font-family="IBM Plex Mono, monospace" font-size="11">CoM (h_cg)</text>
+    <!-- Height h_cg dimension -->
+    <line x1="-90" y1="0" x2="-90" y2="-145" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="-132" y="-76" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="10">h_cg</text>
+  </g>
+
+  <!-- Gravity Vector straight down from CoM -->
+  <line x1="344" y1="150" x2="344" y2="338" stroke="#FFFFFF" stroke-width="1.4"/>
+  <polygon points="344,344 339,333 349,333" fill="#FFFFFF"/>
+  <text x="355" y="340" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10">g (vertical vector)</text>
+
+  <!-- Critical line note -->
+  <text x="24" y="360" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="10">Static tip-over margin requires gravity vector from CoM to intersect inside the support polygon.</text>
+</svg>

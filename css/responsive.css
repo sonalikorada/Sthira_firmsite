@@ -1,0 +1,157 @@
+/* ==========================================================================
+   LUNAR LANDER — Responsive Breakpoints
+   Desktop, Laptop, Tablet, Mobile. Prevents horizontal overflow.
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .sim-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-areas:
+      "controls stage"
+      "telemetry telemetry";
+  }
+  .sim-panel--telemetry {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+  .sim-telemetry__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .telemetry-cell {
+    border-right: 1px solid var(--color-border);
+  }
+  .viewer-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+}
+
+@media (max-width: 960px) {
+  /* Switch navbar to mobile drawer */
+  .navbar__nav,
+  .navbar__cta {
+    display: none;
+  }
+  .navbar__toggle {
+    display: inline-flex;
+  }
+
+  .section-header,
+  .page-header__grid,
+  .split,
+  .split--wide-media,
+  .split--wide-text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-header__desc {
+    justify-self: start;
+  }
+
+  .hero__content {
+    max-width: 100%;
+    padding-top: var(--space-7);
+  }
+
+  .hero__bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 13, 16, 0.88) 0%,
+      rgba(11, 13, 16, 0.72) 55%,
+      rgba(11, 13, 16, 0.94) 100%
+    );
+  }
+
+  .viewer-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viewer-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .viewer-stage {
+    min-height: 440px;
+  }
+
+  .sequence-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-6);
+  }
+
+  .sequence-track::before {
+    display: none;
+  }
+
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .footer__brand-col {
+    grid-column: 1 / -1;
+  }
+
+  .sim-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "stage"
+      "controls"
+      "telemetry";
+  }
+
+  .sim-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 64px;
+    --space-9: 4rem;
+    --space-8: 3rem;
+  }
+
+  .hero {
+    min-height: 92svh;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .sequence-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viewer-toolbar {
+    justify-content: flex-start;
+  }
+
+  .viewer-stage {
+    min-height: 360px;
+  }
+
+  .sim-telemetry__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .telemetry-cell {
+    border-right: none;
+  }
+
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-index {
+    position: static;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+}

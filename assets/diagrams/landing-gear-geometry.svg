@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" fill="none" role="img" aria-label="Landing gear shock-attenuation geometry schematic">
+  <rect width="680" height="340" fill="#0E1115"/>
+  <g stroke="rgba(229,231,235,0.05)" stroke-width="1">
+    <path d="M0 68H680M0 136H680M0 204H680M0 272H680"/>
+    <path d="M136 0V340M272 0V340M408 0V340M544 0V340"/>
+  </g>
+  <text x="22" y="26" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2">LANDING GEAR KINEMATICS — LOAD PATH CONCEPT</text>
+
+  <!-- Main Bus Side Wall -->
+  <rect x="86" y="76" width="110" height="148" stroke="#E5E7EB" stroke-width="1.75" fill="#191D23"/>
+  <text x="141" y="152" text-anchor="middle" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="10">BUS FRAME</text>
+
+  <!-- Upper Hardpoint -->
+  <circle cx="196" cy="98" r="5" fill="#0E1115" stroke="#D4A45C" stroke-width="1.5"/>
+  <!-- Lower Hardpoints -->
+  <circle cx="196" cy="204" r="5" fill="#0E1115" stroke="#E5E7EB" stroke-width="1.5"/>
+
+  <!-- Primary Strut (with shock-absorber barrel) -->
+  <line x1="196" y1="98" x2="430" y2="262" stroke="#E5E7EB" stroke-width="4"/>
+  <rect x="275" y="142" width="76" height="18" transform="rotate(35 275 142)" fill="#12161B" stroke="#D4A45C" stroke-width="1.5"/>
+
+  <!-- Secondary Drag / A-frame Strut -->
+  <line x1="196" y1="204" x2="365" y2="216" stroke="#9CA3AF" stroke-width="2.2"/>
+  <line x1="196" y1="204" x2="295" y2="167" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Ball Joint & Footpad -->
+  <circle cx="430" cy="262" r="5" fill="#D4A45C"/>
+  <polygon points="384,274 476,274 468,284 392,284" stroke="#E5E7EB" stroke-width="1.5" fill="#191D23"/>
+  <line x1="430" y1="262" x2="430" y2="274" stroke="#E5E7EB" stroke-width="2"/>
+
+  <!-- Surface -->
+  <line x1="310" y1="284" x2="580" y2="284" stroke="#E5E7EB" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- Ground Reaction Arrow -->
+  <line x1="430" y1="322" x2="430" y2="288" stroke="#22C55E" stroke-width="1.75"/>
+  <polygon points="430,284 425,294 435,294" fill="#22C55E"/>
+  <text x="444" y="314" fill="#22C55E" font-family="IBM Plex Mono, monospace" font-size="10">Impact load F_n</text>
+
+  <!-- Callouts -->
+  <g font-family="IBM Plex Mono, monospace" font-size="10">
+    <text x="214" y="88" fill="#D4A45C">Upper mount (pin joint)</text>
+    <text x="355" y="156" fill="#FFFFFF">Attenuation element</text>
+    <text x="355" y="170" fill="#9CA3AF">Stroke length [TBD mm]</text>
+    <text x="210" y="230" fill="#9CA3AF">Secondary brace</text>
+    <text x="486" y="268" fill="#E5E7EB">Swivel footpad</text>
+    <text x="486" y="282" fill="#9CA3AF">Spread angle [TBD°]</text>
+  </g>
+</svg>

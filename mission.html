@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission Overview — Lunar Lander</title>
+  <meta name="description" content="Mission objectives, lunar surface landing challenges, engineering considerations, proposed prototype, and expected educational outcomes.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar navbar--solid">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__brand" aria-label="Lunar Lander Home">
+        <img src="assets/icons/logo.svg" alt="" class="navbar__logo" width="28" height="28">
+        <span class="navbar__title">Lunar Lander</span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Primary navigation">
+        <a href="index.html" class="navbar__link">Home</a>
+        <a href="mission.html" class="navbar__link">Mission</a>
+        <a href="lander-design.html" class="navbar__link">Lander Design</a>
+        <a href="simulation.html" class="navbar__link">Simulation</a>
+        <a href="technology.html" class="navbar__link">Technology</a>
+        <a href="about.html" class="navbar__link">About</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="index.html#prototype-viewer" class="navbar__cta">Explore Prototype</a>
+        <button class="navbar__toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+    <nav class="mobile-menu__links" aria-label="Mobile links">
+      <a href="index.html" class="mobile-menu__link">Home</a>
+      <a href="mission.html" class="mobile-menu__link">Mission</a>
+      <a href="lander-design.html" class="mobile-menu__link">Lander Design</a>
+      <a href="simulation.html" class="mobile-menu__link">Simulation</a>
+      <a href="technology.html" class="mobile-menu__link">Technology</a>
+      <a href="about.html" class="mobile-menu__link">About</a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="index.html#prototype-viewer" class="btn btn--primary">Explore Prototype</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <div class="page-header__grid">
+          <div>
+            <p class="eyebrow">Mission Brief</p>
+            <h1 class="page-header__title">Understanding the engineering constraints of lunar touchdown</h1>
+          </div>
+          <p class="page-header__lead">
+            A structured overview of our project objective, the physical hazards encountered during lunar descent, and the prototype deliverables designed to evaluate landing stability concepts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Objective & Terrain Image -->
+    <section class="section section--no-border">
+      <div class="container">
+        <div class="split split--wide-media split--center">
+          <figure class="figure reveal-image">
+            <div class="figure__media" style="aspect-ratio: 16 / 10;">
+              <img src="assets/images/lunar-surface.jpg" alt="Rugged lunar south pole terrain showing sharp craters, rocks, and directional shadows" loading="lazy">
+            </div>
+            <figcaption class="figure__caption">
+              <span class="figure__id">FIG 02</span>
+              <span>Lunar surface reference illustrating low-angle illumination &amp; crater shadows</span>
+            </figcaption>
+          </figure>
+
+          <div class="reveal">
+            <p class="eyebrow eyebrow--muted">01 / Objective</p>
+            <h2 style="margin: var(--space-3) 0 var(--space-4); font-size: var(--text-2xl);">Why landing safely remains the highest-risk phase</h2>
+            <p>
+              Unlike Earth or Mars entry, the Moon provides no meaningful atmosphere for parachutes or aerodynamic drag. Every meter per second of vertical and horizontal velocity must be removed using propulsive braking before the landing gear contacts regolith.
+            </p>
+            <p style="margin-top: var(--space-3);">
+              This project establishes a clear engineering framework—combining documentation, CAD visualization, and simplified numerical simulation—to examine how thrust control, mass properties, and landing geometry govern touchdown safety.
+            </p>
+            <div class="notice" style="margin-top: var(--space-5);">
+              <strong>Scope Note:</strong> This mission page documents conceptual engineering objectives only. No experimental flight results, hardware test achievements, or validated mission certifications are claimed.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Six Key Challenges -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">02 / Environmental Constraints</p>
+            <h2 class="section-header__title">Lunar landing challenges</h2>
+          </div>
+          <p class="section-header__desc">
+            Key physical factors accounted for in our conceptual requirements and future design iterations.
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th style="width: 24%;">Challenge</th>
+                <th>Engineering Implication</th>
+                <th style="width: 24%;">Prototype Coverage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">C-01</td>
+                <td>Low-gravity environment</td>
+                <td>Lunar surface gravity (~1.62 m/s²) requires careful thrust-to-weight balance; slight over-thrust rapidly reverses descent into climb.</td>
+                <td class="mono">Modeled in 1D simulation</td>
+              </tr>
+              <tr>
+                <td class="mono">C-02</td>
+                <td>Uneven lunar terrain</td>
+                <td>Slopes, crater edges, and rocks force asymmetric touchdown loads across individual landing legs.</td>
+                <td class="mono">Conceptual stability diagram</td>
+              </tr>
+              <tr>
+                <td class="mono">C-03</td>
+                <td>Descent velocity</td>
+                <td>Insufficient deceleration leads to high-energy vertical impact exceeding structural energy-absorption limits.</td>
+                <td class="mono">Modeled via RK4 integration</td>
+              </tr>
+              <tr>
+                <td class="mono">C-04</td>
+                <td>Landing stability</td>
+                <td>High center of mass combined with narrow footpad span increases rollover risk on sloped regolith.</td>
+                <td class="mono">Documented in Lander Design</td>
+              </tr>
+              <tr>
+                <td class="mono">C-05</td>
+                <td>Surface hazards</td>
+                <td>Boulders, small craters, and low-angle deep shadows reduce visibility for terrain-relative sensing.</td>
+                <td class="mono">Conceptual sensor notes</td>
+              </tr>
+              <tr>
+                <td class="mono">C-06</td>
+                <td>Impact management</td>
+                <td>Landing struts and footpads must dissipate kinetic energy while limiting regolith sinkage and structural rebound.</td>
+                <td class="mono">Architecture &amp; load-path diagram</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Considerations, Proposed Prototype & Expected Outcomes -->
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div class="reveal">
+            <p class="eyebrow">03 / Considerations</p>
+            <h2 style="margin: var(--space-3) 0 var(--space-4); font-size: var(--text-2xl);">Proposed prototype architecture</h2>
+            <p>
+              The proposed prototype is organized into three synchronized engineering artifacts rather than a standalone physical mockup:
+            </p>
+            <ul class="tech-list" style="margin-top: var(--space-4);">
+              <li class="tech-list__item">
+                <span class="tech-list__idx">A</span>
+                <div>
+                  <h3 class="tech-list__title">Documentation &amp; CAD Reference</h3>
+                  <p class="tech-list__body">Standardized subsystem layout, editable parameter tables, and asset slots for GLB, STEP, and STL engineering models.</p>
+                </div>
+              </li>
+              <li class="tech-list__item">
+                <span class="tech-list__idx">B</span>
+                <div>
+                  <h3 class="tech-list__title">Interactive 3D Inspection</h3>
+                  <p class="tech-list__body">WebGL viewer enabling orbit, pan, zoom, orthographic camera presets, wireframe inspection, and dynamic node highlighting.</p>
+                </div>
+              </li>
+              <li class="tech-list__item">
+                <span class="tech-list__idx">C</span>
+                <div>
+                  <h3 class="tech-list__title">Educational Descent Simulator</h3>
+                  <p class="tech-list__body">Browser-based SI-unit vertical descent tool demonstrating how mass, gravity, and engine thrust shape velocity at touchdown.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal">
+            <p class="eyebrow">04 / Expected Outcomes</p>
+            <h2 style="margin: var(--space-3) 0 var(--space-4); font-size: var(--text-2xl);">Deliverables upon completion</h2>
+            <ul class="tech-list" style="margin-top: var(--space-4);">
+              <li class="tech-list__item">
+                <span class="tech-list__idx">01</span>
+                <div>
+                  <h3 class="tech-list__title">Unified Technical Baseline</h3>
+                  <p class="tech-list__body">A maintainable web portal where final CAD dimensions, mass budgets, and material selections can replace current TBD placeholders.</p>
+                </div>
+              </li>
+              <li class="tech-list__item">
+                <span class="tech-list__idx">02</span>
+                <div>
+                  <h3 class="tech-list__title">Verified 3D Asset Pipeline</h3>
+                  <p class="tech-list__body">Clear mesh naming conventions and scale alignment allowing immediate preview of exported glTF 2.0 lander assemblies.</p>
+                </div>
+              </li>
+              <li class="tech-list__item">
+                <span class="tech-list__idx">03</span>
+                <div>
+                  <h3 class="tech-list__title">Accessible Physics Sandbox</h3>
+                  <p class="tech-list__body">Cleanly separated simulation logic so students can experiment with thrust throttling, variable mass burn, or PID landing controllers.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div style="margin-top: var(--space-6); display: flex; gap: var(--space-4); flex-wrap: wrap;">
+              <a href="lander-design.html" class="btn btn--primary">Inspect Lander Design</a>
+              <a href="simulation.html" class="btn btn--outline">Open Simulation</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conceptual Mission Sequence -->
+    <section class="section">
+      <div class="container">
+        <div class="sequence-meta reveal">
+          <div>
+            <p class="eyebrow">05 / Conceptual Sequence</p>
+            <h2 style="margin-top: var(--space-3);">End-to-end descent profile</h2>
+          </div>
+          <span class="sequence-meta__note">CONCEPTUAL WORKFLOW</span>
+        </div>
+        <div class="sequence-diagram reveal">
+          <img src="assets/diagrams/mission-sequence.svg" alt="Six-stage conceptual lunar landing sequence diagram" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand-col">
+          <a href="index.html" class="footer__brand">
+            <img src="assets/icons/logo.svg" alt="" width="24" height="24">
+            <span class="footer__brand-name">LUNAR LANDER</span>
+          </a>
+          <p class="footer__desc">Student aerospace engineering prototype focused on lunar descent mechanics, structural stability concepts, interactive 3D inspection, and transparent educational simulation.</p>
+        </div>
+        <div>
+          <h3 class="footer__heading">Project</h3>
+          <ul class="footer__links">
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="lander-design.html">Lander Design</a></li>
+            <li><a href="simulation.html">Simulation</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Documentation</h3>
+          <ul class="footer__links">
+            <li><a href="README.md">Local Setup Guide (README)</a></li>
+            <li><a href="lander-design.html#cad-assets">CAD Asset Specifications</a></li>
+            <li><a href="technology.html#descent-physics">Physics Model Notes</a></li>
+            <li><a href="about.html#references">References</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; <span id="footer-year">2026</span> Lunar Lander Engineering Project. Educational prototype.</span>
+        <span>SI Units &middot; g ≈ 1.62 m/s²</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

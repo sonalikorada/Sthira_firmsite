@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology — Lunar Lander</title>
+  <meta name="description" content="Technical principles behind the Lunar Lander prototype: descent physics, 3D visualization, landing gear mechanics, stability, simulation equations, sensors, and CAD integration.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar navbar--solid">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__brand" aria-label="Lunar Lander Home">
+        <img src="assets/icons/logo.svg" alt="" class="navbar__logo" width="28" height="28">
+        <span class="navbar__title">Lunar Lander</span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Primary navigation">
+        <a href="index.html" class="navbar__link">Home</a>
+        <a href="mission.html" class="navbar__link">Mission</a>
+        <a href="lander-design.html" class="navbar__link">Lander Design</a>
+        <a href="simulation.html" class="navbar__link">Simulation</a>
+        <a href="technology.html" class="navbar__link">Technology</a>
+        <a href="about.html" class="navbar__link">About</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="index.html#prototype-viewer" class="navbar__cta">Explore Prototype</a>
+        <button class="navbar__toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+    <nav class="mobile-menu__links" aria-label="Mobile links">
+      <a href="index.html" class="mobile-menu__link">Home</a>
+      <a href="mission.html" class="mobile-menu__link">Mission</a>
+      <a href="lander-design.html" class="mobile-menu__link">Lander Design</a>
+      <a href="simulation.html" class="mobile-menu__link">Simulation</a>
+      <a href="technology.html" class="mobile-menu__link">Technology</a>
+      <a href="about.html" class="mobile-menu__link">About</a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="index.html#prototype-viewer" class="btn btn--primary">Explore Prototype</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <div class="page-header__grid">
+          <div>
+            <p class="eyebrow">Technical Reference</p>
+            <h1 class="page-header__title">Engineering principles &amp; software architecture</h1>
+          </div>
+          <p class="page-header__lead">
+            Reference documentation detailing the physical models, numerical integration, WebGL rendering stack, structural principles, and CAD pipeline behind the Lunar Lander website.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--no-border">
+      <div class="container">
+        <div class="doc-layout">
+          <!-- Sticky Section Index -->
+          <aside class="doc-index" aria-label="Documentation sections">
+            <h2 class="doc-index__title">Contents</h2>
+            <ul class="doc-index__list">
+              <li><a class="doc-index__link" href="#descent-physics">01 Lunar Descent Physics</a></li>
+              <li><a class="doc-index__link" href="#simulation-calc">02 Simulation Calculations</a></li>
+              <li><a class="doc-index__link" href="#visualization">03 3D Visualization</a></li>
+              <li><a class="doc-index__link" href="#landing-gear">04 Landing Gear Principles</a></li>
+              <li><a class="doc-index__link" href="#stability">05 Stability &amp; CoM</a></li>
+              <li><a class="doc-index__link" href="#sensors">06 Sensor Concepts</a></li>
+              <li><a class="doc-index__link" href="#structural">07 Structural Design</a></li>
+              <li><a class="doc-index__link" href="#cad-integration">08 CAD Integration</a></li>
+            </ul>
+          </aside>
+
+          <!-- Documentation Body -->
+          <article class="doc-article">
+            <section class="doc-section" id="descent-physics">
+              <p class="doc-section__kicker">01 / PHYSICS</p>
+              <h2>Lunar descent physics</h2>
+              <p>
+                With effectively zero atmosphere, a descending lunar spacecraft experiences no aerodynamic lift or drag. Along the vertical axis (positive upward from the surface datum), only upward engine thrust and downward gravitational attraction act on the vehicle.
+              </p>
+
+              <figure class="figure" style="margin: var(--space-5) 0;">
+                <div class="figure__media" style="background: #0E1115; padding: var(--space-3);">
+                  <img src="assets/diagrams/descent-fbd.svg" alt="Free-body diagram showing thrust upward and lunar weight downward on a vertical coordinate axis">
+                </div>
+                <figcaption class="figure__caption">
+                  <span class="figure__id">EQ-FIG 01</span>
+                  <span>1D vertical descent free-body diagram (+y upward)</span>
+                </figcaption>
+              </figure>
+
+              <div class="equation-box">
+                F_net = F_thrust − m · g_lunar &nbsp;&nbsp;&rarr;&nbsp;&nbsp; a = (F_thrust / m) − g_lunar
+                <span class="equation-box__note">Where g_lunar ≈ 1.62 m/s², m is mass in kg, and F_thrust is upward force in Newtons. Hover occurs when F_thrust = m · g_lunar (a = 0).</span>
+              </div>
+            </section>
+
+            <section class="doc-section" id="simulation-calc">
+              <p class="doc-section__kicker">02 / NUMERICAL METHODS</p>
+              <h2>Simulation calculations</h2>
+              <p>
+                Physics state updates live exclusively inside <code class="mono" style="color: var(--color-white);">js/physics.js</code>, completely decoupled from DOM rendering in <code class="mono" style="color: var(--color-white);">js/simulation.js</code>. A fixed timestep (<code class="mono">Δt = 0.02 s</code>) drives a 4th-order Runge-Kutta (RK4) integrator to propagate altitude and vertical velocity.
+              </p>
+              <div class="equation-box">
+                h(t + Δt) = h(t) + (Δt / 6)(k₁h + 2k₂h + 2k₃h + k₄h)<br>
+                v(t + Δt) = v(t) + (Δt / 6)(k₁v + 2k₂v + 2k₃v + k₄v)
+                <span class="equation-box__note">At surface contact (h ≤ 0), the exact sub-step fraction τ is solved quadratically so touchdown speed |v_touch| is computed accurately and altitude is clamped to y = 0 m.</span>
+              </div>
+              <p>
+                Structuring the solver in RK4 form allows students to add variable-mass propellant burn (<code class="mono">dm/dt = -F_thrust / (I_sp · g_0)</code>) or feedback throttle control in future coursework without rewriting the visualization layer.
+              </p>
+            </section>
+
+            <section class="doc-section" id="visualization">
+              <p class="doc-section__kicker">03 / WEBGL</p>
+              <h2>3D spacecraft visualization</h2>
+              <p>
+                The interactive viewer uses native ES modules with Three.js, <code class="mono">GLTFLoader</code>, and <code class="mono">OrbitControls</code>. Three-point directional and hemisphere lighting simulates stark orbital contrast against a neutral dark technical viewport and metric reference grid.
+              </p>
+              <p>
+                After loading a model, the viewer automatically normalizes bounding scale, aligns the lowest footpad vertices with <code class="mono">Y = 0</code>, clones materials per mesh for non-destructive highlight selection, and populates the sidebar exclusively from actual meshes found in the scene graph.
+              </p>
+            </section>
+
+            <section class="doc-section" id="landing-gear">
+              <p class="doc-section__kicker">04 / MECHANICS</p>
+              <h2>Landing gear principles</h2>
+              <p>
+                A landing leg assembly converts vertical kinetic energy at touchdown (<code class="mono">E_k = ½ · m · v²</code>) into controlled deformation or damping work while preventing primary structural yielding. Articulated secondary struts stabilize the primary load cylinder against lateral forces during sloped or drifting contact.
+              </p>
+              <div class="equation-box">
+                E_k = ½ · m · v_touchdown²
+                <span class="equation-box__note">Because kinetic energy scales with the square of impact velocity, doubling touchdown speed quadruples the energy the landing gear must absorb.</span>
+              </div>
+            </section>
+
+            <section class="doc-section" id="stability">
+              <p class="doc-section__kicker">05 / STABILITY</p>
+              <h2>Stability &amp; center of mass</h2>
+              <p>
+                Tip-over resistance improves when the spacecraft keeps a low center-of-mass height (<code class="mono">h_cg</code>) relative to its footpad support radius (<code class="mono">R_pad</code>). For a simplified static case on slope angle <code class="mono">θ</code>, stability degrades as the vertical line from the center of mass approaches the edge of the support polygon formed by the landed footpads.
+              </p>
+            </section>
+
+            <section class="doc-section" id="sensors">
+              <p class="doc-section__kicker">06 / AVIONICS</p>
+              <h2>Sensor concepts</h2>
+              <p>
+                Descent navigation relies on combining relative motion estimates with surface measurements. Conceptual sensor categories documented in this prototype include altimetry (radar or laser rangefinding), inertial measurement units (IMUs) for tilt and acceleration, and optical hazard-detection cameras or LiDAR for boulder and crater avoidance.
+              </p>
+            </section>
+
+            <section class="doc-section" id="structural">
+              <p class="doc-section__kicker">07 / STRUCTURES</p>
+              <h2>Structural design</h2>
+              <p>
+                Spacecraft bus structures prioritize stiffness-to-mass ratio, clear load paths between engine thrust mounts and landing gear hardpoints, and thermal compatibility across lunar day/night temperature swings. Specific alloys, fasteners, and composite layups are deliberately left <span class="tbd">[TBD]</span> until project sizing is finalized.
+              </p>
+            </section>
+
+            <section class="doc-section" id="cad-integration">
+              <p class="doc-section__kicker">08 / PIPELINE</p>
+              <h2>CAD integration workflow</h2>
+              <p>
+                To display the team's CAD model inside the website, export the finalized assembly from your CAD package (e.g., SolidWorks, Fusion 360, CATIA, or Blender) as a binary glTF 2.0 file (<code class="mono">.glb</code>) using Y-up orientation and descriptive node names, then place it at <code class="mono">assets/models/lunar-lander.glb</code>. Retain original STEP files for parametric editing and STL exports for scale prototyping.
+              </p>
+            </section>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand-col">
+          <a href="index.html" class="footer__brand">
+            <img src="assets/icons/logo.svg" alt="" width="24" height="24">
+            <span class="footer__brand-name">LUNAR LANDER</span>
+          </a>
+          <p class="footer__desc">Student aerospace engineering prototype focused on lunar descent mechanics, structural stability concepts, interactive 3D inspection, and transparent educational simulation.</p>
+        </div>
+        <div>
+          <h3 class="footer__heading">Project</h3>
+          <ul class="footer__links">
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="lander-design.html">Lander Design</a></li>
+            <li><a href="simulation.html">Simulation</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Documentation</h3>
+          <ul class="footer__links">
+            <li><a href="README.md">Local Setup Guide (README)</a></li>
+            <li><a href="lander-design.html#cad-assets">CAD Asset Specifications</a></li>
+            <li><a href="technology.html#descent-physics">Physics Model Notes</a></li>
+            <li><a href="about.html#references">References</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; <span id="footer-year">2026</span> Lunar Lander Engineering Project. Educational prototype.</span>
+        <span>SI Units &middot; g ≈ 1.62 m/s²</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

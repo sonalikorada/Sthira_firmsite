@@ -1,0 +1,405 @@
+/* ==========================================================================
+   LUNAR LANDER — 3D Model Viewer & Lander Design Documentation Styles
+   ========================================================================== */
+
+/* ---------- Viewer Container Layout ---------- */
+.viewer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.viewer-layout:fullscreen {
+  border-radius: 0;
+  border: none;
+  height: 100vh;
+}
+
+.viewer-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: #0E1115;
+}
+
+/* Toolbar above canvas */
+.viewer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.65rem 1rem;
+  background-color: var(--color-graphite);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.viewer-toolbar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.viewer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--color-silver);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.viewer-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.viewer-btn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-border);
+  color: var(--color-white);
+}
+
+.viewer-btn.is-active {
+  background-color: var(--color-gold-muted);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.viewer-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.viewer-sep {
+  width: 1px;
+  height: 18px;
+  background-color: var(--color-border);
+  margin: 0 0.25rem;
+}
+
+/* Stage / Canvas */
+.viewer-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 540px;
+  width: 100%;
+  background: radial-gradient(circle at 50% 42%, #1C222B 0%, #0E1115 72%);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.viewer-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Status corner readout */
+.viewer-status {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.65rem;
+  background-color: rgba(11, 13, 16, 0.82);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-silver);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+}
+
+.status-dot--ok { background-color: var(--color-success); }
+.status-dot--warn { background-color: var(--color-warning); }
+.status-dot--err { background-color: var(--color-critical); }
+
+/* Hint bar bottom left */
+.viewer-hint {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  background-color: rgba(11, 13, 16, 0.68);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Honest Model-Missing / Loading Overlay */
+.viewer-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-6);
+  background-color: rgba(11, 13, 16, 0.72);
+  transition: opacity var(--t-base), visibility var(--t-base);
+}
+
+.viewer-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.viewer-overlay__box {
+  max-width: 440px;
+  background-color: rgba(25, 29, 35, 0.95);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--space-5);
+}
+
+.viewer-overlay__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-warning);
+  margin-bottom: var(--space-2);
+}
+
+.viewer-overlay__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-white);
+  margin-bottom: var(--space-2);
+}
+
+.viewer-overlay__text {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  margin-bottom: var(--space-4);
+}
+
+.viewer-overlay__path {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-silver);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.65rem;
+  margin-bottom: var(--space-4);
+  word-break: break-all;
+}
+
+.viewer-overlay__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* Sidebar Engineering Info Panel */
+.viewer-sidebar {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  min-width: 0;
+}
+
+.viewer-sidebar__section {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.viewer-sidebar__section:last-child {
+  border-bottom: none;
+  flex: 1 1 auto;
+}
+
+.viewer-sidebar__heading {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.viewer-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: 0.35rem 0;
+  font-size: 0.82rem;
+}
+
+.viewer-meta-row__label {
+  color: var(--color-text-secondary);
+}
+
+.viewer-meta-row__value {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-white);
+  text-align: right;
+}
+
+/* Dynamic Component Inspector List */
+.component-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.component-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  font-size: 0.84rem;
+  color: var(--color-silver);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  transition: border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+}
+
+.component-item:hover {
+  border-color: var(--color-border-strong);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.component-item.is-selected {
+  border-color: var(--color-gold);
+  background-color: var(--color-gold-muted);
+  color: var(--color-white);
+}
+
+.component-item__tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+}
+
+.component-empty {
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.component-detail {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.component-detail strong {
+  display: block;
+  color: var(--color-white);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Lander Design Page — Diagrams & CAD Section ---------- */
+.diagram-frame {
+  background-color: #0E1115;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+}
+
+.diagram-frame svg,
+.diagram-frame img {
+  width: 100%;
+  height: auto;
+}
+
+.cad-assets-list {
+  border-top: 1px solid var(--color-border);
+}
+
+.cad-asset-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cad-asset-row__format {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-gold);
+  letter-spacing: 0.08em;
+}
+
+.cad-asset-row__name {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--color-white);
+}
+
+.cad-asset-row__status {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Alternating Editorial Band */
+.design-band {
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.design-band__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-gold);
+  letter-spacing: 0.14em;
+  margin-bottom: var(--space-2);
+}
+
+.design-band h2 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-4);
+}

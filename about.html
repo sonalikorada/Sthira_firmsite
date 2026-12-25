@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Lunar Lander</title>
+  <meta name="description" content="About the Lunar Lander engineering project: problem statement, proposed solution, methodology, editable team roster placeholders, future scope, and references.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar navbar--solid">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__brand" aria-label="Lunar Lander Home">
+        <img src="assets/icons/logo.svg" alt="" class="navbar__logo" width="28" height="28">
+        <span class="navbar__title">Lunar Lander</span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Primary navigation">
+        <a href="index.html" class="navbar__link">Home</a>
+        <a href="mission.html" class="navbar__link">Mission</a>
+        <a href="lander-design.html" class="navbar__link">Lander Design</a>
+        <a href="simulation.html" class="navbar__link">Simulation</a>
+        <a href="technology.html" class="navbar__link">Technology</a>
+        <a href="about.html" class="navbar__link">About</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="index.html#prototype-viewer" class="navbar__cta">Explore Prototype</a>
+        <button class="navbar__toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+    <nav class="mobile-menu__links" aria-label="Mobile links">
+      <a href="index.html" class="mobile-menu__link">Home</a>
+      <a href="mission.html" class="mobile-menu__link">Mission</a>
+      <a href="lander-design.html" class="mobile-menu__link">Lander Design</a>
+      <a href="simulation.html" class="mobile-menu__link">Simulation</a>
+      <a href="technology.html" class="mobile-menu__link">Technology</a>
+      <a href="about.html" class="mobile-menu__link">About</a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="index.html#prototype-viewer" class="btn btn--primary">Explore Prototype</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <div class="page-header__grid">
+          <div>
+            <p class="eyebrow">Project Documentation</p>
+            <h1 class="page-header__title">About the Lunar Lander engineering project</h1>
+          </div>
+          <p class="page-header__lead">
+            Background, problem formulation, engineering methodology, editable team information, planned next steps, and foundational references.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction, Problem Statement, Proposed Solution -->
+    <section class="section section--no-border">
+      <div class="container">
+        <div class="split">
+          <div class="reveal">
+            <p class="eyebrow">01 / Problem Statement</p>
+            <h2 style="margin: var(--space-3) 0 var(--space-4); font-size: var(--text-2xl);">Communicating &amp; analyzing safe touchdown</h2>
+            <p>
+              Designing a lunar lander requires coordinating propulsion sizing, structural mass, center-of-mass stability, and touchdown kinematics. In academic settings, these topics are often split across isolated spreadsheets and static CAD renders, making it difficult to evaluate design trade-offs transparently.
+            </p>
+            <p style="margin-top: var(--space-3);">
+              Institution / Department: <span class="tbd">[TBD — Insert university or team name]</span>
+            </p>
+          </div>
+
+          <div class="reveal">
+            <p class="eyebrow">02 / Proposed Solution</p>
+            <h2 style="margin: var(--space-3) 0 var(--space-4); font-size: var(--text-2xl);">One clean engineering portal</h2>
+            <p>
+              This website consolidates conceptual subsystem documentation, an honest WebGL glTF 2.0 model viewer, and an open educational vertical descent simulator into readable, framework-free HTML, CSS, and JavaScript files that students can directly inspect, modify, and extend.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">03 / Methodology</p>
+            <h2 class="section-header__title">Iterative project workflow</h2>
+          </div>
+          <p class="section-header__desc">
+            A structured sequence separating conceptual engineering assumptions from verified CAD outputs and simulation updates.
+          </p>
+        </div>
+
+        <ul class="tech-list reveal">
+          <li class="tech-list__item">
+            <span class="tech-list__idx">01</span>
+            <div>
+              <h3 class="tech-list__title">Requirements &amp; Literature Review</h3>
+              <p class="tech-list__body">Compile lunar surface parameters, landing-gear geometry concepts, and descent stability criteria from open aerospace references.</p>
+            </div>
+          </li>
+          <li class="tech-list__item">
+            <span class="tech-list__idx">02</span>
+            <div>
+              <h3 class="tech-list__title">Conceptual CAD Modeling</h3>
+              <p class="tech-list__body">Develop landing legs, primary bus structure, propulsion bay, and payload layout in CAD and export named glTF 2.0 (.glb) geometry.</p>
+            </div>
+          </li>
+          <li class="tech-list__item">
+            <span class="tech-list__idx">03</span>
+            <div>
+              <h3 class="tech-list__title">Analytical &amp; Numerical Modeling</h3>
+              <p class="tech-list__body">Implement SI-unit vertical descent equations in <code class="mono">js/physics.js</code> and visualize altitude/velocity curves via Chart.js.</p>
+            </div>
+          </li>
+          <li class="tech-list__item">
+            <span class="tech-list__idx">04</span>
+            <div>
+              <h3 class="tech-list__title">Documentation &amp; Review</h3>
+              <p class="tech-list__body">Replace <span class="tbd">[TBD]</span> placeholders with measured CAD parameters, calculated mass budgets, and verified simulation thresholds.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Team Members (Editable Placeholders — zero fabricated names!) -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">04 / Team</p>
+            <h2 class="section-header__title">Team roster (editable placeholders)</h2>
+          </div>
+          <p class="section-header__desc">
+            No member names or institutional affiliations have been invented. Replace the fields below in <code class="mono">about.html</code> with your actual project team details.
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th style="width: 72px;">Slot</th>
+                <th>Name</th>
+                <th>Role / Subsystem</th>
+                <th>Affiliation / Email</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">01</td>
+                <td class="tbd">[Member Name 1]</td>
+                <td class="tbd">[Systems / Project Lead]</td>
+                <td class="tbd">[TBD]</td>
+              </tr>
+              <tr>
+                <td class="mono">02</td>
+                <td class="tbd">[Member Name 2]</td>
+                <td class="tbd">[Structures &amp; CAD Design]</td>
+                <td class="tbd">[TBD]</td>
+              </tr>
+              <tr>
+                <td class="mono">03</td>
+                <td class="tbd">[Member Name 3]</td>
+                <td class="tbd">[Propulsion &amp; Simulation]</td>
+                <td class="tbd">[TBD]</td>
+              </tr>
+              <tr>
+                <td class="mono">04</td>
+                <td class="tbd">[Member Name 4]</td>
+                <td class="tbd">[Avionics / Sensors / Web]</td>
+                <td class="tbd">[TBD]</td>
+              </tr>
+              <tr>
+                <td class="mono">ADV</td>
+                <td class="tbd">[Faculty Advisor Name]</td>
+                <td class="tbd">[Project Guide / Department]</td>
+                <td class="tbd">[TBD]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Scope & References -->
+    <section class="section" id="references">
+      <div class="container">
+        <div class="split">
+          <div class="reveal">
+            <p class="eyebrow">05 / Future Scope</p>
+            <h2 style="margin: var(--space-3) 0 var(--space-4); font-size: var(--text-2xl);">Planned technical extensions</h2>
+            <ul class="tech-list">
+              <li class="tech-list__item">
+                <span class="tech-list__idx">F1</span>
+                <div>
+                  <h3 class="tech-list__title">Variable-Mass &amp; Throttle Profile</h3>
+                  <p class="tech-list__body">Add propellant depletion using rocket thrust/Isp equations and closed-loop PID terminal guidance.</p>
+                </div>
+              </li>
+              <li class="tech-list__item">
+                <span class="tech-list__idx">F2</span>
+                <div>
+                  <h3 class="tech-list__title">2D / 3D Slope Contact</h3>
+                  <p class="tech-list__body">Extend descent physics to include horizontal drift, vehicle pitch attitude, and terrain slope tip-over limits.</p>
+                </div>
+              </li>
+              <li class="tech-list__item">
+                <span class="tech-list__idx">F3</span>
+                <div>
+                  <h3 class="tech-list__title">Finalized CAD &amp; FEA Results</h3>
+                  <p class="tech-list__body">Commit verified <code class="mono">lunar-lander.glb</code>, STEP/STL downloads, and structural stress-analysis summaries.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal">
+            <p class="eyebrow">06 / References</p>
+            <h2 style="margin: var(--space-3) 0 var(--space-4); font-size: var(--text-2xl);">Technical references</h2>
+            <ul class="tech-list">
+              <li class="tech-list__item">
+                <span class="tech-list__idx">R1</span>
+                <div>
+                  <h3 class="tech-list__title">NASA Moon Fact Sheet</h3>
+                  <p class="tech-list__body">Mean lunar surface gravitational acceleration (1.62 m/s²) and physical environment constants.</p>
+                </div>
+              </li>
+              <li class="tech-list__item">
+                <span class="tech-list__idx">R2</span>
+                <div>
+                  <h3 class="tech-list__title">Three.js &amp; glTF 2.0 Specification</h3>
+                  <p class="tech-list__body">WebGL rendering documentation, <code class="mono">GLTFLoader</code>, and Khronos glTF 2.0 binary asset format.</p>
+                </div>
+              </li>
+              <li class="tech-list__item">
+                <span class="tech-list__idx">R3</span>
+                <div>
+                  <h3 class="tech-list__title">Chart.js Documentation</h3>
+                  <p class="tech-list__body">Time-series line chart rendering for altitude and velocity simulation curves.</p>
+                </div>
+              </li>
+              <li class="tech-list__item">
+                <span class="tech-list__idx">R4</span>
+                <div>
+                  <h3 class="tech-list__title">Project-Specific Papers</h3>
+                  <p class="tech-list__body"><span class="tbd">[TBD — Add course textbook, advisor papers, or IEEE/AIAA citations]</span></p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand-col">
+          <a href="index.html" class="footer__brand">
+            <img src="assets/icons/logo.svg" alt="" width="24" height="24">
+            <span class="footer__brand-name">LUNAR LANDER</span>
+          </a>
+          <p class="footer__desc">Student aerospace engineering prototype focused on lunar descent mechanics, structural stability concepts, interactive 3D inspection, and transparent educational simulation.</p>
+        </div>
+        <div>
+          <h3 class="footer__heading">Project</h3>
+          <ul class="footer__links">
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="lander-design.html">Lander Design</a></li>
+            <li><a href="simulation.html">Simulation</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Documentation</h3>
+          <ul class="footer__links">
+            <li><a href="README.md">Local Setup Guide (README)</a></li>
+            <li><a href="lander-design.html#cad-assets">CAD Asset Specifications</a></li>
+            <li><a href="technology.html#descent-physics">Physics Model Notes</a></li>
+            <li><a href="about.html#references">References</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; <span id="footer-year">2026</span> Lunar Lander Engineering Project. Educational prototype.</span>
+        <span>SI Units &middot; g ≈ 1.62 m/s²</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Simulation — Lunar Lander</title>
+  <meta name="description" content="Interactive educational 1D vertical lunar descent simulation with SI units, live telemetry, RK4 integration, velocity and altitude charts, and event logging.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/simulation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar navbar--solid">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__brand" aria-label="Lunar Lander Home">
+        <img src="assets/icons/logo.svg" alt="" class="navbar__logo" width="28" height="28">
+        <span class="navbar__title">Lunar Lander</span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Primary navigation">
+        <a href="index.html" class="navbar__link">Home</a>
+        <a href="mission.html" class="navbar__link">Mission</a>
+        <a href="lander-design.html" class="navbar__link">Lander Design</a>
+        <a href="simulation.html" class="navbar__link">Simulation</a>
+        <a href="technology.html" class="navbar__link">Technology</a>
+        <a href="about.html" class="navbar__link">About</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="index.html#prototype-viewer" class="navbar__cta">Explore Prototype</a>
+        <button class="navbar__toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+    <nav class="mobile-menu__links" aria-label="Mobile links">
+      <a href="index.html" class="mobile-menu__link">Home</a>
+      <a href="mission.html" class="mobile-menu__link">Mission</a>
+      <a href="lander-design.html" class="mobile-menu__link">Lander Design</a>
+      <a href="simulation.html" class="mobile-menu__link">Simulation</a>
+      <a href="technology.html" class="mobile-menu__link">Technology</a>
+      <a href="about.html" class="mobile-menu__link">About</a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="index.html#prototype-viewer" class="btn btn--primary">Explore Prototype</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <div class="page-header__grid">
+          <div>
+            <p class="eyebrow">Educational Prototype</p>
+            <h1 class="page-header__title">1D vertical lunar descent simulation</h1>
+          </div>
+          <p class="page-header__lead">
+            Explore how thrust, lander mass, initial altitude, and descent speed govern touchdown velocity under simplified lunar gravity (g ≈ 1.62 m/s²).
+          </p>
+        </div>
+        <div class="notice sim-disclaimer">
+          <strong>Educational Prototype Notice:</strong> This simplified 1D constant-mass model omits propellant depletion, horizontal velocity, attitude dynamics, and sensor noise. It is designed solely for classroom/student exploration—not validated aerospace flight simulation.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight section--no-border">
+      <div class="container">
+        <!-- Main 3-Column Simulation Workbench -->
+        <div class="sim-layout">
+          <!-- LEFT: Simulation Controls -->
+          <div class="sim-panel sim-panel--controls">
+            <h2 class="sim-panel__head">Simulation Controls (SI)</h2>
+
+            <div class="sim-field">
+              <div class="sim-field__top">
+                <label for="sim-init-alt" class="sim-field__label">Initial Altitude</label>
+                <span class="sim-field__unit">m</span>
+              </div>
+              <input type="number" id="sim-init-alt" class="sim-input" value="120" min="10" max="1000" step="5">
+              <input type="range" id="sim-init-alt-range" class="sim-range" value="120" min="10" max="1000" step="5" aria-label="Initial altitude slider">
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field__top">
+                <label for="sim-init-vel" class="sim-field__label">Initial Descent Speed</label>
+                <span class="sim-field__unit">m/s (downward)</span>
+              </div>
+              <input type="number" id="sim-init-vel" class="sim-input" value="12" min="0" max="60" step="0.5">
+              <input type="range" id="sim-init-vel-range" class="sim-range" value="12" min="0" max="60" step="0.5" aria-label="Initial descent velocity slider">
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field__top">
+                <label for="sim-mass" class="sim-field__label">Lander Mass</label>
+                <span class="sim-field__unit">kg</span>
+              </div>
+              <input type="number" id="sim-mass" class="sim-input" value="1000" min="50" max="15000" step="50">
+              <input type="range" id="sim-mass-range" class="sim-range" value="1000" min="50" max="15000" step="50" aria-label="Lander mass slider">
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field__top">
+                <label for="sim-thrust" class="sim-field__label">Thrust (adjustable live)</label>
+                <span class="sim-field__unit">N (+y upward)</span>
+              </div>
+              <input type="number" id="sim-thrust" class="sim-input" value="2000" min="0" max="30000" step="50">
+              <input type="range" id="sim-thrust-range" class="sim-range" value="2000" min="0" max="30000" step="50" aria-label="Engine thrust slider">
+              <p class="mono" id="sim-hover-hint" style="font-size: 0.7rem; color: var(--color-gold); margin-top: 0.35rem;">Hover thrust (a = 0): 1620 N</p>
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field__top">
+                <label for="sim-gravity" class="sim-field__label">Lunar Gravity</label>
+                <span class="sim-field__unit">m/s²</span>
+              </div>
+              <input type="number" id="sim-gravity" class="sim-input" value="1.62" min="0.1" max="20" step="0.01">
+            </div>
+
+            <div class="sim-actions">
+              <button type="button" id="sim-btn-start" class="btn btn--primary">Start Simulation</button>
+              <button type="button" id="sim-btn-pause" class="btn btn--outline" disabled>Pause</button>
+              <button type="button" id="sim-btn-reset" class="btn btn--outline">Reset</button>
+            </div>
+
+            <div class="sim-thresholds">
+              <p class="sim-thresholds__title">Touchdown Thresholds</p>
+              <p><span class="dot-safe">●</span> Nominal: |v| &le; 2.0 m/s</p>
+              <p><span class="dot-warn">●</span> Caution: 2.0 &lt; |v| &le; 4.0 m/s</p>
+              <p><span class="dot-crit">●</span> Critical: |v| &gt; 4.0 m/s</p>
+              <p style="margin-top: 0.35rem; color: var(--color-text-muted);">Configured in <code class="mono">js/physics.js</code>.</p>
+            </div>
+          </div>
+
+          <!-- CENTRE: Lunar Landing Visualization -->
+          <div class="sim-panel sim-panel--stage">
+            <div class="sim-stage-bar">
+              <span>VERTICAL DESCENT VIEWPORT (+Y UP)</span>
+              <span id="sim-stage-mode" style="color: var(--color-gold);">STANDBY — EDUCATIONAL PROTOTYPE</span>
+            </div>
+            <div class="sim-canvas-wrap">
+              <canvas id="sim-canvas" class="sim-canvas" aria-label="Lunar lander vertical descent canvas visualization"></canvas>
+            </div>
+          </div>
+
+          <!-- RIGHT: Live Simulated Telemetry -->
+          <div class="sim-panel sim-panel--telemetry">
+            <h2 class="sim-telemetry__head">Simulated Telemetry</h2>
+            <div class="sim-telemetry__list">
+              <div class="telemetry-cell">
+                <p class="telemetry-cell__label">Altitude (h)</p>
+                <p class="telemetry-cell__value"><span id="tel-alt">120.00</span><span class="telemetry-cell__unit">m</span></p>
+              </div>
+              <div class="telemetry-cell">
+                <p class="telemetry-cell__label">Vertical Velocity (v)</p>
+                <p class="telemetry-cell__value"><span id="tel-vel">-12.00</span><span class="telemetry-cell__unit">m/s</span></p>
+              </div>
+              <div class="telemetry-cell">
+                <p class="telemetry-cell__label">Acceleration (a)</p>
+                <p class="telemetry-cell__value"><span id="tel-acc">0.38</span><span class="telemetry-cell__unit">m/s²</span></p>
+              </div>
+              <div class="telemetry-cell">
+                <p class="telemetry-cell__label">Thrust (F_T)</p>
+                <p class="telemetry-cell__value"><span id="tel-thrust">2000</span><span class="telemetry-cell__unit">N</span></p>
+              </div>
+              <div class="telemetry-cell">
+                <p class="telemetry-cell__label">Elapsed Time (t)</p>
+                <p class="telemetry-cell__value"><span id="tel-time">0.00</span><span class="telemetry-cell__unit">s</span></p>
+              </div>
+            </div>
+            <div class="telemetry-status">
+              <p class="telemetry-cell__label" style="margin-bottom: 0.45rem;">Landing Status</p>
+              <div id="tel-status" class="telemetry-status__badge">Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM: Charts & Event Log -->
+        <div class="sim-bottom">
+          <div class="sim-charts">
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h3 class="chart-card__title">Altitude vs. Time</h3>
+                <span class="chart-card__meta">h(t) [m] — SI</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="chart-altitude" aria-label="Altitude versus time chart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h3 class="chart-card__title">Velocity vs. Time</h3>
+                <span class="chart-card__meta">v(t) [m/s] — negative descending</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="chart-velocity" aria-label="Velocity versus time chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-log">
+            <div class="sim-log__head">
+              <span>Simulation Event Log</span>
+              <button type="button" id="sim-log-clear" class="viewer-btn" style="padding: 0.2rem 0.55rem;">Clear Log</button>
+            </div>
+            <div class="sim-log__body" id="sim-log-body" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand-col">
+          <a href="index.html" class="footer__brand">
+            <img src="assets/icons/logo.svg" alt="" width="24" height="24">
+            <span class="footer__brand-name">LUNAR LANDER</span>
+          </a>
+          <p class="footer__desc">Student aerospace engineering prototype focused on lunar descent mechanics, structural stability concepts, interactive 3D inspection, and transparent educational simulation.</p>
+        </div>
+        <div>
+          <h3 class="footer__heading">Project</h3>
+          <ul class="footer__links">
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="lander-design.html">Lander Design</a></li>
+            <li><a href="simulation.html">Simulation</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Documentation</h3>
+          <ul class="footer__links">
+            <li><a href="README.md">Local Setup Guide (README)</a></li>
+            <li><a href="lander-design.html#cad-assets">CAD Asset Specifications</a></li>
+            <li><a href="technology.html#descent-physics">Physics Model Notes</a></li>
+            <li><a href="about.html#references">References</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; <span id="footer-year">2026</span> Lunar Lander Engineering Project. Educational prototype.</span>
+        <span>SI Units &middot; g ≈ 1.62 m/s²</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/simulation.js" defer></script>
+</body>
+</html>

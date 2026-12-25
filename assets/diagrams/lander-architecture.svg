@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" fill="none" role="img" aria-label="Annotated conceptual lunar lander architecture schematic">
+  <rect width="800" height="460" fill="#0E1115"/>
+  <!-- Subtle technical grid -->
+  <g stroke="rgba(229,231,235,0.05)" stroke-width="1">
+    <path d="M0 80H800M0 160H800M0 240H800M0 320H800M0 400H800"/>
+    <path d="M100 0V460M200 0V460M300 0V460M400 0V460M500 0V460M600 0V460M700 0V460"/>
+  </g>
+  <!-- Centerline -->
+  <line x1="400" y1="30" x2="400" y2="410" stroke="rgba(212,164,92,0.35)" stroke-width="1" stroke-dasharray="6 6"/>
+  <!-- Ground datum Y = 0 -->
+  <line x1="120" y1="392" x2="680" y2="392" stroke="#E5E7EB" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="688" y="396" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="11">DATUM Y=0</text>
+
+  <!-- Sensor Mast -->
+  <line x1="400" y1="78" x2="400" y2="112" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect x="386" y="64" width="28" height="14" stroke="#D4A45C" stroke-width="1.25" fill="#191D23"/>
+  <circle cx="400" cy="71" r="2.5" fill="#D4A45C"/>
+
+  <!-- Payload Deck -->
+  <rect x="344" y="112" width="112" height="44" stroke="#E5E7EB" stroke-width="1.5" fill="#191D23"/>
+  <line x1="344" y1="134" x2="456" y2="134" stroke="rgba(229,231,235,0.2)" stroke-width="1"/>
+  <text x="400" y="128" text-anchor="middle" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1">PAYLOAD</text>
+
+  <!-- Main Structural Bus / Propellant Bay -->
+  <polygon points="322,156 478,156 492,262 308,262" stroke="#E5E7EB" stroke-width="1.75" fill="#12161B"/>
+  <!-- Internal tank outlines -->
+  <ellipse cx="364" cy="209" rx="28" ry="38" stroke="rgba(229,231,235,0.25)" stroke-width="1" stroke-dasharray="3 3"/>
+  <ellipse cx="436" cy="209" rx="28" ry="38" stroke="rgba(229,231,235,0.25)" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Structural cross bracing -->
+  <line x1="322" y1="156" x2="308" y2="262" stroke="#E5E7EB" stroke-width="1.2"/>
+  <line x1="478" y1="156" x2="492" y2="262" stroke="#E5E7EB" stroke-width="1.2"/>
+
+  <!-- Propulsion Engine Bell -->
+  <rect x="382" y="262" width="36" height="18" stroke="#D4A45C" stroke-width="1.25" fill="#191D23"/>
+  <polygon points="384,280 416,280 434,336 366,336" stroke="#D4A45C" stroke-width="1.5" fill="rgba(212,164,92,0.06)"/>
+
+  <!-- Left Landing Leg Assembly -->
+  <line x1="312" y1="224" x2="220" y2="384" stroke="#E5E7EB" stroke-width="2.2"/>
+  <line x1="310" y1="258" x2="255" y2="322" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="322" y1="262" x2="245" y2="352" stroke="#9CA3AF" stroke-width="1.2"/>
+  <!-- Left Footpad -->
+  <polygon points="196,384 244,384 240,392 200,392" stroke="#E5E7EB" stroke-width="1.5" fill="#191D23"/>
+
+  <!-- Right Landing Leg Assembly -->
+  <line x1="488" y1="224" x2="580" y2="384" stroke="#E5E7EB" stroke-width="2.2"/>
+  <line x1="490" y1="258" x2="545" y2="322" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="478" y1="262" x2="555" y2="352" stroke="#9CA3AF" stroke-width="1.2"/>
+  <!-- Right Footpad -->
+  <polygon points="556,384 604,384 600,392 560,392" stroke="#E5E7EB" stroke-width="1.5" fill="#191D23"/>
+
+  <!-- Callout Lines & Labels (Left) -->
+  <g font-family="IBM Plex Mono, monospace" font-size="11">
+    <line x1="386" y1="71" x2="210" y2="71" stroke="#D4A45C" stroke-width="0.9"/>
+    <circle cx="386" cy="71" r="2.5" fill="#D4A45C"/>
+    <text x="48" y="67" fill="#FFFFFF">01 SENSOR SUITE</text>
+    <text x="48" y="83" fill="#9CA3AF" font-size="10">Altimeter / IMU / Hazard [TBD]</text>
+
+    <line x1="344" y1="134" x2="210" y2="134" stroke="rgba(229,231,235,0.45)" stroke-width="0.9"/>
+    <circle cx="344" cy="134" r="2.5" fill="#E5E7EB"/>
+    <text x="48" y="130" fill="#FFFFFF">02 PAYLOAD BAY</text>
+    <text x="48" y="146" fill="#9CA3AF" font-size="10">Mass allocation [TBD kg]</text>
+
+    <line x1="316" y1="204" x2="210" y2="204" stroke="rgba(229,231,235,0.45)" stroke-width="0.9"/>
+    <circle cx="316" cy="204" r="2.5" fill="#E5E7EB"/>
+    <text x="48" y="200" fill="#FFFFFF">03 MAIN STRUCTURE</text>
+    <text x="48" y="216" fill="#9CA3AF" font-size="10">Truss / bus frame [TBD mat.]</text>
+
+    <line x1="200" y1="388" x2="155" y2="388" stroke="rgba(229,231,235,0.45)" stroke-width="0.9"/>
+    <circle cx="200" cy="388" r="2.5" fill="#E5E7EB"/>
+    <text x="48" y="384" fill="#FFFFFF">04 FOOTPADS</text>
+    <text x="48" y="400" fill="#9CA3AF" font-size="10">Diameter [TBD mm]</text>
+  </g>
+
+  <!-- Callout Lines & Labels (Right) -->
+  <g font-family="IBM Plex Mono, monospace" font-size="11">
+    <line x1="468" y1="186" x2="590" y2="186" stroke="rgba(229,231,235,0.45)" stroke-width="0.9"/>
+    <circle cx="468" cy="186" r="2.5" fill="#E5E7EB"/>
+    <text x="598" y="182" fill="#FFFFFF">05 PROPELLANT TANKS</text>
+    <text x="598" y="198" fill="#9CA3AF" font-size="10">Dual-tank concept [TBD]</text>
+
+    <line x1="534" y1="304" x2="590" y2="304" stroke="rgba(229,231,235,0.45)" stroke-width="0.9"/>
+    <circle cx="534" cy="304" r="2.5" fill="#E5E7EB"/>
+    <text x="598" y="300" fill="#FFFFFF">06 LANDING LEG</text>
+    <text x="598" y="316" fill="#9CA3AF" font-size="10">Primary + damper struts</text>
+
+    <line x1="426" y1="330" x2="590" y2="348" stroke="#D4A45C" stroke-width="0.9"/>
+    <circle cx="426" cy="330" r="2.5" fill="#D4A45C"/>
+    <text x="598" y="346" fill="#FFFFFF">07 MAIN ENGINE</text>
+    <text x="598" y="362" fill="#9CA3AF" font-size="10">Throttle range [TBD N]</text>
+  </g>
+
+  <!-- Dimension Arrow: Overall Span [TBD] -->
+  <line x1="220" y1="426" x2="580" y2="426" stroke="#9CA3AF" stroke-width="1"/>
+  <line x1="220" y1="418" x2="220" y2="434" stroke="#9CA3AF" stroke-width="1"/>
+  <line x1="580" y1="418" x2="580" y2="434" stroke="#9CA3AF" stroke-width="1"/>
+  <rect x="330" y="416" width="140" height="20" fill="#0E1115"/>
+  <text x="400" y="430" text-anchor="middle" fill="#D4A45C" font-family="IBM Plex Mono, monospace" font-size="10">FOOTPRINT SPAN [TBD m]</text>
+
+  <!-- Title block -->
+  <text x="24" y="28" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.4">CONCEPTUAL ELEVATION — NOT TO SCALE — DIMENSIONS TBD</text>
+</svg>

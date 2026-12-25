@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" fill="none" role="img" aria-label="Conceptual six-stage lunar descent trajectory profile">
+  <rect width="920" height="220" fill="#0E1115"/>
+  <!-- Grid -->
+  <g stroke="rgba(229,231,235,0.05)" stroke-width="1">
+    <path d="M40 50H890M40 100H890M40 150H890"/>
+    <path d="M180 25V185M330 25V185M490 25V185M645 25V185M785 25V185"/>
+  </g>
+  <!-- Lunar Surface Line -->
+  <path d="M40 185 L220 185 L260 181 L330 185 L540 184 L620 180 L670 185 L890 185" stroke="#E5E7EB" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="44" y="203" fill="#6B7280" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1">CONCEPTUAL ALTITUDE PROFILE — NOT TO SCALE</text>
+  <text x="886" y="203" text-anchor="end" fill="#6B7280" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1">SURFACE Y = 0 m</text>
+
+  <!-- Trajectory Curve -->
+  <path d="M55 48 C155 48, 225 58, 325 84 C430 112, 535 128, 635 148 C705 162, 745 168, 765 184" stroke="#E5E7EB" stroke-width="1.75" fill="none"/>
+  <!-- Assessment vertical marker -->
+  <line x1="765" y1="184" x2="865" y2="184" stroke="#D4A45C" stroke-width="1.75"/>
+
+  <!-- Stage Markers -->
+  <g font-family="IBM Plex Mono, monospace" font-size="10">
+    <!-- 01 -->
+    <circle cx="55" cy="48" r="4" fill="#0E1115" stroke="#D4A45C" stroke-width="1.5"/>
+    <text x="55" y="34" fill="#D4A45C">01 INIT</text>
+    <!-- 02 -->
+    <circle cx="200" cy="57" r="4" fill="#0E1115" stroke="#D4A45C" stroke-width="1.5"/>
+    <text x="200" y="42" text-anchor="middle" fill="#E5E7EB">02 POWERED</text>
+    <!-- 03 -->
+    <circle cx="380" cy="98" r="4" fill="#0E1115" stroke="#D4A45C" stroke-width="1.5"/>
+    <text x="380" y="83" text-anchor="middle" fill="#E5E7EB">03 APPROACH</text>
+    <!-- 04 -->
+    <circle cx="595" cy="140" r="4" fill="#0E1115" stroke="#D4A45C" stroke-width="1.5"/>
+    <text x="595" y="124" text-anchor="middle" fill="#E5E7EB">04 TERMINAL</text>
+    <!-- 05 -->
+    <circle cx="765" cy="184" r="4.5" fill="#D4A45C"/>
+    <text x="765" y="164" text-anchor="middle" fill="#FFFFFF">05 TOUCHDOWN</text>
+    <!-- 06 -->
+    <circle cx="855" cy="184" r="4" fill="#0E1115" stroke="#22C55E" stroke-width="1.5"/>
+    <text x="855" y="164" text-anchor="middle" fill="#9CA3AF">06 ASSESS</text>
+  </g>
+</svg>
